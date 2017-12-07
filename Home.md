@@ -43,12 +43,15 @@ Der laves to for-loops, som tæller i op med én, når det andet for-loop, som t
 ### Ungarsk algoritme
 Her skal de rette personer tilføjes til hver sin gruppe, uden at en person bliver tilføjet til 2 grupper, og uden, at der tilføjes 2 personer til en gruppe på én gang.
 
-**FindHighestValue(int *array)**
+**int FindHighestValue(int *array)**
+
 Der defineres en funktion til denne algoritme, som tager Array som input parameter.
-En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop inden i et andet for-loop. Det inderste for-loop går igennem alle værdier i rækken (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row).
+En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop inden i et andet for-loop. Det inderste for-loop går igennem alle værdier i rækken (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row). Til sidst returneres denne _highestValue_.
 
-**ExchangeHighestValue(int *array, int i_index, int higestValue)**
-Der defineres en ny funktion, som har array, i-index og højeste værdi som input parametre, som finder den højeste værdi i hver række ved brug af et loop og erstatter det med 0. Loopet kører, indtil den finder den højeste værdi. Når denne værdi er fundet erstattes denne højeste værdi med 0. Denne funktion kaldes efter det inderste loop er kørt igennem i hoved funktionen til den ungarske algoritme. Når denne funktion er kørt igennem er der højst sandsynligt nogle kolonner i Array, som har flere 0'er.
+**void ExchangeHighestValue(int *array, int i_index, int higestValue)**
 
-**CheckForMoreZeroes(int *array)**
-Der defineres en ny funktion til hoved funktionen til den ungarske algoritme, som kører algoritmen igen, hvis 0 opstår mere end én gang i en kolonne. Funktionen har Array som input parameter. Denne funktion kaldes efter begge loops er kørt igennem i hoved funktionen til den ungarske algoritme. I denne algoritme laves en for-loop, som kører igennem alle kolonner. For hver kolonne køre et nyt for-loop igennem alle rækker. En integer variabel kaldet _counter_ tælles op med én for hver gang der opstår et nul. Inde i den if-statement som tester, om værdien, den er noget til er 0, er der en anden if-statement, som er sand, hvis counter er større end 1, altså når counter når op til 2. Når denne nested if-statement er sand, erstattes den værdi, som loopet er nået til med 1.
+Der defineres en ny funktion, som har array, i-index og højeste værdi som input parametre, som finder den højeste værdi i hver række ved brug af et loop og erstatter det med 0. Loopet kører, indtil den finder den højeste værdi i rækken _i-index_. Når denne værdi er fundet erstattes denne højeste værdi med 0. Denne funktion kaldes efter det inderste loop er kørt igennem i hoved funktionen til den ungarske algoritme. Når denne funktion er kørt igennem er der højst sandsynligt nogle kolonner i Array, som har flere 0'er.
+
+**void ChangeZeroes(int *array)**
+
+Der defineres en ny funktion til hoved funktionen til den ungarske algoritme, som kører algoritmen igen, hvis 0 opstår mere end én gang i en kolonne. Funktionen har Array som input parameter. Denne funktion kaldes efter begge loops er kørt igennem i hoved funktionen til den ungarske algoritme. I denne algoritme laves en for-loop, som kører igennem alle kolonner. For hver kolonne køre et nyt for-loop igennem alle rækker. En integer variabel kaldet _counter_ tælles op med én for hver gang der opstår et nul. Inde i den if-statement som tester, om værdien, den er noget til er 0, er der en anden if-statement, som er sand, hvis counter er større end 1, altså når counter når op til 2. Når denne nested if-statement er sand, erstattes den værdi (i denne kasse), som loopet er nået til med 1 og der sker et break;. Herefter kaldes funktionen FindHighestValue(array) inde i funktionen ExchangeHighestValue(array, (række, hvor loopet stoppede), FindHighestValue(array)).
