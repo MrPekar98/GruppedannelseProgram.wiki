@@ -39,3 +39,6 @@ Formlen er defineret, og har en gruppe og person som input paramter.
 ![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Udklip.PNG)
 
 Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j.
+
+### Ungarsk algoritme
+Her skal de rette personer tilføjes til hver sin gruppe, uden at en person bliver tilføjet til 2 grupper, og uden, at der tilføjes 2 personer til en gruppe på én gang.
