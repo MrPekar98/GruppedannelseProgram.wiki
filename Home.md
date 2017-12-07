@@ -30,10 +30,10 @@ Der defineres en funktion, som returnerer størrelsen af en gruppe.
 Der defineres en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe. Input parametre er en string med Belbin typen og en gruppe (struct).
 
 **Værdier i Array**
+
 I hver kasse bruges en formel til at finde forskellen.
 
 _p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedstype (Belbin type). Formlen finder summen af forskellene mellem personens Belbin type og gruppens gennemsnitlige Belbin type. Den definerede funktion, som regner gennemsnittet for gruppen Belbin typer bruges til gruppen Belbin type:
 
-Formlen er defineret, og har en gruppe som input paramter.
-![](https://gyazo.com/1cd51f22057cf2e2dbd642e691349273)
-Den definerede funktion laver et loop, som kører igennem 9 gange, da der er 9 Belbin typer.
+Formlen er defineret, og har en gruppe og person som input paramter.
+![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Udklip.PNG)
