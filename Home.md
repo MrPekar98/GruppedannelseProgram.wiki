@@ -42,3 +42,8 @@ Der laves to for-loops, som tæller i op med én, når det andet for-loop, som t
 
 ### Ungarsk algoritme
 Her skal de rette personer tilføjes til hver sin gruppe, uden at en person bliver tilføjet til 2 grupper, og uden, at der tilføjes 2 personer til en gruppe på én gang.
+
+Der defineres en funktion til denne algoritme, som tager Array som input parameter.
+En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop inden i et andet for-loop. Det inderste for-loop går igennem alle værdier i rækken (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row).
+
+Der defineres en ny funktion, som har array, i-index og højeste værdi som input parametre, som finder den højeste værdi i hver række ved brug af et loop og erstatter det med 0. Loopet kører, indtil den finder den højeste værdi. Når denne værdi er fundet erstattes denne højeste værdi med 0. Denne funktion kaldes efter det inderste loop er kørt igennem i hoved funktionen til den ungarske algoritme. Når denne funktion er kørt igennem er der højst sandsynligt nogle kolonner i Array, som har flere 0'er.
