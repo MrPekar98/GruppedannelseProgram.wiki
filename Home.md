@@ -36,3 +36,4 @@ _p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedst
 
 Formlen er defineret, og har en gruppe som input paramter.
 ![](https://gyazo.com/1cd51f22057cf2e2dbd642e691349273)
+Den definerede funktion laver et loop, som kører igennem 9 gange, da der er 9 Belbin typer.
