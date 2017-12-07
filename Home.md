@@ -37,3 +37,5 @@ _p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedst
 
 Formlen er defineret, og har en gruppe og person som input paramter.
 ![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Udklip.PNG)
+
+Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j.
