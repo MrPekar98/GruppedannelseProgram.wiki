@@ -19,4 +19,20 @@ Skrives med personer nedad _i_ siden. Der er mindst ét mellemrum mellem hver v�
 Navn, køn (M eller F), plant, monitor evaluator, specialist, shaper, implementer, completer/finisher, coordinator, teamworker og resource investigator.
 
 ### Generering af matrix
-Et array med to koordinater, eksempelvis "DataArray[i][j]".  Antal grupper noteres som _n_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen.
+Antal grupper noteres som _n_.
+Der laves et array med _n_ antal grupper (_struct group_).
+I den først runde placeres der én person i hver gruppe.
+
+Et array dannes med to koordinater, eksempelvis "_Array[i][j]_" af datatypen _int_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _Array_ skal deklareres med _Array[n][n]_, da begge sider skal være lige store.
+Ved følgende runde tager man de næste n-antal personer i array med alle personer i i-koordinaten.
+
+Der defineres en funktion, som returnerer størrelsen af en gruppe.
+Der defineres en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe. Input parametre er en string med Belbin typen og en gruppe (struct).
+
+**Værdier i Array**
+I hver kasse bruges en formel til at finde forskellen.
+
+_p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedstype (Belbin type). Formlen finder summen af forskellene mellem personens Belbin type og gruppens gennemsnitlige Belbin type. Den definerede funktion, som regner gennemsnittet for gruppen Belbin typer bruges til gruppen Belbin type:
+
+Formlen er defineret, og har en gruppe som input paramter.
+![](https://gyazo.com/1cd51f22057cf2e2dbd642e691349273)
