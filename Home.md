@@ -37,7 +37,7 @@ I hver kasse bruges en formel til at finde forskellen.
 _p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedstype (Belbin type). Formlen finder summen af forskellene mellem personens Belbin type og gruppens gennemsnitlige Belbin type. Den definerede funktion, som regner gennemsnittet for gruppen Belbin typer bruges til gruppen Belbin type:
 
 Formlen er defineret, og har en gruppe og person som input paramter.
-![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Udklip.PNG)
+![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Matrix%20formel.png)
 
 Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j.
 
