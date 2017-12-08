@@ -48,7 +48,8 @@ Der defineres en hoved funktion, som samler alle funktioner til den ungarske alg
 
 Denne funktion skal finde de højeste værdi for hver person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
 
-Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver række, og det inderste for-loop går igennem alle elementerne i rækken. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter kaldes ZeroHighestValue med MatrixArray, rækkenummer (yderste for-loop) og 
+Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver række, og det inderste for-loop går igennem alle elementerne i rækken. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter, når inderste for-loop har kørt igennem alle elementerne i en række kaldes ZeroHighestValue med MatrixArray, rækkenummer (yderste for-loop) og counter.
 
 **void ZeroHighestValue(int MatrixArray, int row, int value)**
 
+Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Hvis en værdi er lig med _value_, så sættes denne værdi lig med 0.
