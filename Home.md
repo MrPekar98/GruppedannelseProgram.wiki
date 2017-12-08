@@ -43,9 +43,13 @@ Der laves to for-loops, som tæller i op med én, når det andet for-loop, som t
 ### Ungarsk algoritme
 Her skal de rette personer tilføjes til hver sin gruppe, uden at en person bliver tilføjet til 2 grupper, og uden, at der tilføjes 2 personer til en gruppe på én gang.
 
-**int FindHighestValue(int *array)**
+**void HungarianAlgorithm(int array)
 
-Der defineres en funktion til denne algoritme, som tager Array som input parameter.
+Der defineres en hoved funktion til den ungarske algoritme, som tager matrix array ind som input parameter. I denne funktion køres en loop n-antal gange, hvor _n_ er antal grupper.
+
+**int FindHighestValue(int *array, int i)**
+
+Der defineres en funktion til denne algoritme, som tager Array som input parameter og _i_, som er hvilken person man finder den højeste værdi for.
 En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop inden i et andet for-loop. Det inderste for-loop går igennem alle værdier i rækken (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row). Til sidst returneres denne _highestValue_.
 
 **void ExchangeHighestValue(int *array, int i_index, int higestValue)**
