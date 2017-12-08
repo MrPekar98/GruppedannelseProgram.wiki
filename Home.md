@@ -9,6 +9,7 @@ Structs:
     Indeholder navn, køn, personlighedstypekategori og belbinTestData.
 * group:
     Indeholder et array med medlemmer af gruppen.
+    Indeholder også gennemsnitsværdien for personlighedstyperne af datatypen int.
 
 ## Algoritme
 PersonDataAssignment overfører al data fra en tekstfil til array med alle personer og deres værdier for personlighedstyper.
@@ -23,12 +24,14 @@ Antal grupper noteres som _n_.
 Der laves et array med _n_ antal grupper (_struct group_).
 I den først runde placeres der én person i hver gruppe.
 
-Et array dannes med to koordinater, eksempelvis "_Array[i][j]_" af datatypen _int_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _Array_ skal deklareres med _Array[n][n]_, da begge sider skal være lige store.
-Ved følgende runde tager man de næste n-antal personer i array med alle personer i i-koordinaten.
-Herefter kaldes HungarianAlgorithm (beskrevet senere) med matrix array som parameter. Denne funktion kaldes hver gang, nuværende n-antal personer i i-rækken bliver erstattet med de næste n-antal personer.
-
 Der defineres en funktion, som returnerer størrelsen af en gruppe.
-Der defineres en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe. Input parametre er en string med Belbin typen og en gruppe (struct).
+Der defineres også en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe (void CalculateAverage). I et for-loop som kører det antal gange, som der er gruppemedlemmer regner gruppens gennemsnitsværdi for hver personlighedstype. I gruppens struct er der gennemsnitsværdier deklareret, som mangler at blive initialiseret. Disse bliver nu initialiseret med deres gennemsnitsværdi i gruppen. Input parametre er gruppen (struct) of array størrelsen.
+
+Et array dannes med to koordinater, eksempelvis "_Array[i][j]_" af datatypen _int_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _Array_ skal deklareres med _Array[n][n]_, da begge sider skal være lige store.
+
+Der laves et for-loop, som ved hvert gennemløb skifter n-antal personer med de næste n-antal personer. Ved hvert gennemløb er der et nyt for-loop, som går igennem alle rækker. Inden i dette for-loop laves et tredje for loop, som går igennem alle elementerne i rækken. Ved hvert element bruges nedenstående formel til at regne værdierne for hver "_kasse_".
+
+Når alle rækker er kørt igennem, og inden n-antal personer bliver erstattet med den næste n-antal personer, kaldet HungarianAlgorithm (beskrevet senere) med matrix array som parameter. Denne funktion kaldes hver gang, nuværende n-antal personer i i-rækken bliver erstattet med de næste n-antal personer, altså efter det to inderste loops' gennemløb.
 
 **Værdier i Array**
 
@@ -39,7 +42,7 @@ _p_ noteres som person, _g_noteres som gruppe og _pl_ noteres som personlighedst
 Formlen er defineret, og har en gruppe og person som input paramter.
 ![](https://github.com/MrPekar98/GruppedannelseProgram/blob/master/Matrix%20formel.png)
 
-Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j.
+Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j. Ligningen i funktionen bruger CalculateAverage til at finde gruppens gennemsnit for de forskellige personligheds typer.
 
 ### Ungarsk algoritme
 **Step 1**
