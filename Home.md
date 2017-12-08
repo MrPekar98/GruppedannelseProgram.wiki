@@ -50,11 +50,13 @@ Der defineres en hoved funktion til den ungarske algoritme, som tager matrix arr
 **int FindHighestValue(int *array, int i)**
 
 Der defineres en funktion til denne algoritme, som tager Array som input parameter og _i_, som er hvilken person man finder den højeste værdi for.
-En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop inden i et andet for-loop. Det inderste for-loop går igennem alle værdier i rækken (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row). Til sidst returneres denne _highestValue_.
+En integer kaldet _higestValue_ er sat til 0. Herefter laves et for-loop for-loopet går igennem alle værdier i den _i_'te række (row). Hvis den første værdi er større end highestValue, så erstattes med denne værdi. Hvis den næste er større end highestValue, erstattes highestValue med denne værdi. Den process fortsætter, indtil der ikke er flere elementer i denne række (row). Til sidst returneres denne _highestValue_.
 
 **void ExchangeHighestValue(int *array, int i_index, int higestValue)**
 
-Der defineres en ny funktion, som har array, i-index og højeste værdi som input parametre, som finder den højeste værdi i hver række ved brug af et loop og erstatter det med 0. Loopet kører, indtil den finder den højeste værdi i rækken _i-index_. Når denne værdi er fundet erstattes denne højeste værdi med 0. Denne funktion kaldes efter det inderste loop er kørt igennem i hoved funktionen til den ungarske algoritme. Når denne funktion er kørt igennem er der højst sandsynligt nogle kolonner i Array, som har flere 0'er.
+Der defineres en ny funktion, som har array, i-index og højeste værdi som input parametre, som finder den højeste værdi i hver række ved brug af et loop og erstatter det med 0. Loopet kører, indtil den finder den højeste værdi i rækken _i-index_. Når denne værdi er fundet erstattes denne højeste værdi med 0. Når denne funktion er kørt igennem er der højst sandsynligt nogle kolonner i Array, som har flere 0'er.
+
+De to ovenstående funktioner kaldes efter det inderste loop er kørt igennem i hoved funktionen til den ungarske algoritme, så funktionen kun bliver kaldt n gange, hvor _n_ er antal grupper i matrix.
 
 **void ChangeZeroes(int *array)**
 
