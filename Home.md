@@ -43,3 +43,12 @@ Der laves to for-loops, som tæller i op med én, når det andet for-loop, som t
 
 ### Ungarsk algoritme
 Der defineres en hoved funktion, som samler alle funktioner til den ungarske algoritme i én funktion. Denne funktion har kun matrix array, som formel parameter.
+
+**int FindHighestValues(int MatrixArray)**
+
+Denne funktion skal finde de højeste værdi for hver person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
+
+Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver række, og det inderste for-loop går igennem alle elementerne i rækken. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter kaldes ZeroHighestValue med MatrixArray, rækkenummer (yderste for-loop) og 
+
+**void ZeroHighestValue(int MatrixArray, int row, int value)**
+
