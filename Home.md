@@ -62,3 +62,9 @@ Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver ræ
 Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle værdierne skal trækkes fra med _value_.
 
 **Step 2**
+
+**Step 3**
+
+**Step 4**
+
+**Tilføjelse af personer til grupper**
