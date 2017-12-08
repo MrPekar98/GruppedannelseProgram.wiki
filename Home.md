@@ -8,7 +8,7 @@ Structs:
 * person:
     Indeholder navn, køn, personlighedstypekategori og belbinTestData.
 * group:
-    Indeholder et array med medlemmer af gruppen.
+    Indeholder et array med medlemmer af gruppen (members[6]).
     Indeholder også gennemsnitsværdien for personlighedstyperne af datatypen int.
 
 ## Algoritme
@@ -24,7 +24,7 @@ Antal grupper noteres som _n_.
 Der laves et array med _n_ antal grupper (_struct group_).
 I den først runde placeres der én person i hver gruppe.
 
-Der defineres en funktion, som returnerer størrelsen af en gruppe.
+Der defineres en funktion, som returnerer størrelsen af en gruppe (int GroupSize(group Group)) (group er datatypen på det gruppe struct).
 Der defineres også en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe (void CalculateAverage). I et for-loop som kører det antal gange, som der er gruppemedlemmer regner gruppens gennemsnitsværdi for hver personlighedstype. I gruppens struct er der gennemsnitsværdier deklareret, som mangler at blive initialiseret. Disse bliver nu initialiseret med deres gennemsnitsværdi i gruppen. Input parametre er gruppen (struct) of array størrelsen.
 
 Et array dannes med to koordinater, eksempelvis "_Array[i][j]_" af datatypen _int_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _Array_ skal deklareres med _Array[n][n]_, da begge sider skal være lige store.
@@ -51,13 +51,13 @@ Der defineres en hoved funktion, som samler alle funktioner til den ungarske alg
 
 I denne funktion kaldes FindHighestValues, 
 
-**void FindHighestValues(int MatrixArray)**
+**void FindHighestValues(int *MatrixArray)**
 
 Denne funktion skal finde de højeste værdi for hver person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
 
 Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver række, og det inderste for-loop går igennem alle elementerne i rækken. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter, når inderste for-loop har kørt igennem alle elementerne i en række kaldes ZeroHighestValue med MatrixArray, rækkenummer (yderste for-loop) og counter.
 
-**void SubstractByHighestValue(int MatrixArray, int row, int value)**
+**void SubstractByHighestValue(int *MatrixArray, int row, int value)**
 
 Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle værdierne skal trækkes fra med _value_.
 
@@ -68,3 +68,9 @@ Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle v�
 **Step 4**
 
 **Tilføjelse af personer til grupper**
+
+**void AddPerson(int *MatrixArray)**
+
+Der defineres en funktion (AddPersons), som tager MatrixArray, som input parameter. Der er et for-loop, som går igennem alle grupper (kolonner). Inde i dette for-loop er er der et andet for-loop, som går igennem alle personerne. Hvis der er en person, som har værdien 0, så tilføjes denne person til gruppen. Grupperne ligger i et array (array af grupper). Hvis _i_ er variablen, der bliver talt op i det yderste for-loop og _groups_ er navnet på det array, som indeholder grupperne, så tilføjes personen således:
+
+groups[i].members[GroupSize(groups[i])] = person; (Se under Generering af matrix).
