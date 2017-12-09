@@ -63,6 +63,10 @@ Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle v�
 
 **Step 2**
 
+Der skal tjekkes, om der er flere 0'er i samme kolonne. Hvis dette er tilfældet, skal step 1 køres igen. De fleste gange vil der komme et brugbart resultat ved dette step, men efter step 1 er kørt skal step 2, hvor der laves denne kontrol køres, da det godt kan opstå, at det ikke løser problemet. Hvis at gentage step 1 én gang ikke virker, går algoritmen videre til step 3.
+
+I dette step laves en if-statement og en else-statement. Hvis der ikke er flere en et 0 i en kolonne, så springes der til _Tilføjelse af personer til grupper_, som er det sidste step efter step 4, hvor personerne bliver tilføjet til grupperne.
+
 **Step 3**
 
 **Step 4**
