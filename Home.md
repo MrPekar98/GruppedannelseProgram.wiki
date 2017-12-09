@@ -77,7 +77,7 @@ Der defineres en funktion:
 
 Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. Man angiver en input parameter for _column_, så funktionen ved, hvilken kolonne den skal kigge i. I funktionen er der deklareret en int counter, som er sat til 0. Funktionen bruger et for-loop til at gå alle elementerne igennem i den bestemte kolonne. Hver gang et element i kolonnen er 0 tælles _counter_ op med 1. Hvis _counter_ er større end 1, så returneres rækkenummeret, altså den variabel, der bliver talt op i for-loopet (typisk _i_). Hvis loopet kører helt i bund uden at møde mere end et 0, så returneres 0.
 
-I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til. Her kaldes funktionen FindHighestValues med input parametrene MatrixArray og 
+I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til.
 
 **Step 3**
 
