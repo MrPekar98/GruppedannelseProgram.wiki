@@ -51,7 +51,7 @@ Der defineres en hoved funktion, som samler alle funktioner til den ungarske alg
 
 Der laves her et for-loop, som går igennem hver række. Ved hvert loop gennemløb kaldes nedenstående funktion _FindHighestValues_ med input parametrene MatrixArray og den variabel, som bliver talt op i loopet.
 
-Efter dette for-loop til step 1 laves et nyt for-loop til step 2, som går igennem alle kolonner. I hvert gennemløb er der en if-statement, som tester, om der er mere end ét 0 i en kolonne ved kald af funktionen MoreZeroesExistRow. Hvis dette er sandt, så køres step 1 igen ved at kalde FindHighestValues med input parametrene MatrixArray og MoreZeroesExistRow(MatrixArray, (variabel, som tælles op i dette for-loopet)). I dette for-loop til step 2 er der også en _counter_ der er sat til 0. Denne _counter_ tælles op med 1 for hver gang en if-statement er sand i loopet. Når for-loopet til step 2 er kørt færdigt er der en ny if-statement og else-statement. Hvis _counter_ er lig med 0, skal der springes videres til _Tilføjelse af personer til grupper_, ellers går algoritmen videre til step 3.
+Efter dette for-loop til step 1 laves et nyt for-loop til step 2, som går igennem alle kolonner. I hvert gennemløb er der en if-statement, som tester, om der er mere end ét 0 i en kolonne ved kald af funktionen MoreZeroesExistRow. Hvis dette er sandt, så køres step 1 igen ved at kalde FindHighestValues med input parametrene MatrixArray og MoreZeroesExistRow(MatrixArray, (variabel, som tælles op i dette for-loopet)). I dette for-loop til step 2 er der også en _counter_ der er sat til 0. Denne _counter_ tælles op med 1 for hver gang en if-statement er sand i loopet. Når for-loopet til step 2 er kørt færdigt er der en ny if-statement og else-statement. Hvis _counter_ er lig med 0, skal der springes videres til _Tilføjelse af personer til grupper_, ellers går algoritmen videre til step 3 (inde i else-blokken).
 
 **Step 1**
 
@@ -82,6 +82,8 @@ Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. 
 I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til.
 
 **Step 3**
+
+De 0'er, som er i samme kolonne skal markeres. Herefter skal der laves "streger" ned igennem de kolonner, hvor der er mindst et 0. Derudover skal der laves "streger" gennem de rækker, som også indeholder mindst et 0. Hermed vil man ende med, at alle 0'er er "streget" over.
 
 **Step 4**
 
