@@ -85,6 +85,8 @@ I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der,
 
 De 0'er, som er i samme kolonne skal markeres. Herefter skal der laves "streger" ned igennem de kolonner, hvor der er mindst et 0. Derudover skal der laves "streger" gennem de rækker, som også indeholder mindst et 0. Hermed vil man ende med, at alle 0'er er "streget" over.
 
+Der laves et struct, som MatrixArray skal have som datatype. Dette struct indeholder to variabler. Det ene variabel er en integer, som holder værdien, som er udregnet og den anden værdi er en char, som skal indeholde 'x', hvor den er markeret. På den måde kan man markerer variablerne, som man skal bruge i dette step (step 3).
+
 **Step 4**
 
 **Tilføjelse af personer til grupper**
