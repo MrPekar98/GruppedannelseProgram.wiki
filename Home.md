@@ -49,13 +49,15 @@ Der laves to for-loops, som tæller i op med én, når det andet for-loop, som t
 
 Der defineres en hoved funktion, som samler alle funktioner til den ungarske algoritme i én funktion. Denne funktion har kun matrix array, som formel parameter.
 
-I denne funktion kaldes FindHighestValues, 
+Der laves her et for-loop, som går igennem hver række. Ved hvert loop kaldes nedenstående funktion _FindHighestValues_ med input parametrene MatrixArray og den variabel, som bliver talt op i loopet.
 
-**void FindHighestValues(int *MatrixArray)**
+I denne funktion kaldes FindHighestValues:
+
+**void FindHighestValues(int *MatrixArray, int row)**
 
 Denne funktion skal finde de højeste værdi for hver person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
 
-Der laves en dobbelt for-loop, hvor det inderste for-loop går igennem, hver række, og det inderste for-loop går igennem alle elementerne i rækken. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter, når inderste for-loop har kørt igennem alle elementerne i en række kaldes ZeroHighestValue med MatrixArray, rækkenummer (yderste for-loop) og counter, og counter sættes herefter lig med 0 inden næste gennemløb ved næste række.
+Der laves et for-loop, som går igennem alle elementerne i rækken _row_. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter, når for-loopet har kørt igennem alle elementerne i rækken kaldes ZeroHighestValue med MatrixArray, rækkenummer _row_ og counter.
 
 **void SubstractByHighestValue(int *MatrixArray, int row, int value)**
 
@@ -73,7 +75,7 @@ Der defineres en funktion:
 
 Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. Man angiver en input parameter for _column_, så funktionen ved, hvilken kolonne den skal kigge i. I funktionen er der deklareret en int counter, som er sat til 0. Funktionen bruger et for-loop til at gå alle elementerne igennem i den bestemte kolonne. Hver gang et element i kolonnen er 0 tælles _counter_ op med 1. Hvis _counter_ er større end 1, så returneres rækkenummeret, altså den variabel der bliver talt op i for-loopet (typisk _i_). Hvis loopet kører helt i bund uden af møde mere end et 0, så returneres 0.
 
-
+I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til.
 
 **Step 3**
 
