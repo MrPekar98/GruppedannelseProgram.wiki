@@ -45,15 +45,17 @@ Formlen er defineret, og har en gruppe og person som input paramter.
 Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j. Ligningen i funktionen bruger CalculateAverage til at finde gruppens gennemsnit for de forskellige personligheds typer.
 
 ### Ungarsk algoritme
-**Step 1**
+**Hoved funktion til algoritmen**
 
 Der defineres en hoved funktion, som samler alle funktioner til den ungarske algoritme i én funktion. Denne funktion har kun matrix array, som formel parameter.
 
-Der laves her et for-loop, som går igennem hver række. Ved hvert loop kaldes nedenstående funktion _FindHighestValues_ med input parametrene MatrixArray og den variabel, som bliver talt op i loopet.
+Der laves her et for-loop, som går igennem hver række. Ved hvert loop gennemløb kaldes nedenstående funktion _FindHighestValues_ med input parametrene MatrixArray og den variabel, som bliver talt op i loopet.
 
 Efter dette for-loop til step 1 laves et nyt for-loop til step 2, som går igennem alle kolonner. I hvert gennemløb er der en if-statement, som tester, om der er mere end ét 0 i en kolonne ved kald af funktionen MoreZeroesExistRow. Hvis dette er sandt, så køres step 1 igen ved at kalde FindHighestValues med input parametrene MatrixArray og MoreZeroesExistRow(MatrixArray, (variabel, som tælles op i dette for-loopet)). I dette for-loop til step 2 er der også en _counter_ der er sat til 0. Denne _counter_ tælles op med 1 for hver gang en if-statement er sand i loopet. Når for-loopet til step 2 er kørt færdigt er der en ny if-statement og else-statement. Hvis _counter_ er lig med 0, skal der springes videres til _Tilføjelse af personer til grupper_, ellers går algoritmen videre til step 3.
 
-I denne funktion kaldes FindHighestValues:
+**Step 1**
+
+Der defineres en funktion FindHighestValues:
 
 **void FindHighestValues(int *MatrixArray, int row)**
 
