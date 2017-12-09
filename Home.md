@@ -51,13 +51,15 @@ Der defineres en hoved funktion, som samler alle funktioner til den ungarske alg
 
 Der laves her et for-loop, som går igennem hver række. Ved hvert loop kaldes nedenstående funktion _FindHighestValues_ med input parametrene MatrixArray og den variabel, som bliver talt op i loopet.
 
+Efter dette for-loop til step 1 laves et nyt for-loop til step 2, som går igennem alle kolonner. I hvert gennemløb er der en if-statement, som tester, om der er mere end ét 0 i en kolonne ved kald af funktionen MoreZeroesExistRow. Hvis dette er sandt, så køres step 1 igen ved at kalde FindHighestValues med input parametrene MatrixArray og MoreZeroesExistRow(MatrixArray, (variabel, som tælles op i dette for-loopet)). I dette for-loop til step 2 er der også en _counter_ der er sat til 0. Denne _counter_ tælles op med 1 for hver gang en if-statement er sand i loopet. Når for-loopet til step 2 er kørt færdigt er der en ny if-statement og else-statement. Hvis _counter_ er lig med 0, skal der springes videres til _Tilføjelse af personer til grupper_, ellers går algoritmen videre til step 3.
+
 I denne funktion kaldes FindHighestValues:
 
 **void FindHighestValues(int *MatrixArray, int row)**
 
-Denne funktion skal finde de højeste værdi for hver person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
+Denne funktion skal finde de højeste værdi for en person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
 
-Der laves et for-loop, som går igennem alle elementerne i rækken _row_. En integer _counter_ er sat til 0. Hvis værdierne i rækken er højere end _counter_ sættes counter lig med værdien i denne "_kasse_". Herefter, når for-loopet har kørt igennem alle elementerne i rækken kaldes ZeroHighestValue med MatrixArray, rækkenummer _row_ og counter.
+Der laves et for-loop, som går igennem alle elementerne i rækken _row_. En integer _counter_ er sat til -100. Hvis værdierne i rækken ikke er 0 og er højere end _counter_, sættes counter lig med værdien i denne "_kasse_". Herefter, når for-loopet har kørt igennem alle elementerne i rækken kaldes ZeroHighestValue med MatrixArray, rækkenummer _row_ og counter.
 
 **void SubstractByHighestValue(int *MatrixArray, int row, int value)**
 
@@ -65,17 +67,17 @@ Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle v�
 
 **Step 2**
 
-Der skal tjekkes, om der er flere 0'er i samme kolonne. Hvis dette er tilfældet, skal step 1 køres igen. De fleste gange vil der komme et brugbart resultat ved dette step, men efter step 1 er kørt skal step 2, hvor der laves denne kontrol køres, da det godt kan opstå, at det ikke løser problemet. Hvis at gentage step 1 én gang ikke virker, går algoritmen videre til step 3.
+Der skal tjekkes, om der er flere 0'er i samme kolonne. Hvis dette er tilfældet, skal step 1 køres igen. De fleste gange vil der komme et fuldendt resultat ved dette step, men efter step 1 er kørt skal step 2, hvor der laves denne kontrol køres, da det godt kan opstå, at det ikke løser problemet. Hvis at gentage step 1 én gang ikke virker, går algoritmen videre til step 3.
 
-I dette step laves en if-statement og en else-statement. Hvis der ikke er flere en et 0 i en kolonne, så springes der til _Tilføjelse af personer til grupper_, som er det sidste step efter step 4, hvor personerne bliver tilføjet til grupperne.
+I dette step laves en if-statement og en else-statement. Hvis der ikke er flere en et 0 i en kolonne, så springes der til _Tilføjelse af personer til grupper_, som er det sidste step efter step 4, hvor personerne bliver tilføjet til grupperne. Denne if-statement sker i hoved funktionen til denne algoritme efter step 1 er kaldt (efter for-loopet).
 
 Der defineres en funktion:
 
-**int MoreZeroesExistPosition(int *MatrixArray, int column)**
+**int MoreZeroesExistRow(int *MatrixArray, int column)**
 
-Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. Man angiver en input parameter for _column_, så funktionen ved, hvilken kolonne den skal kigge i. I funktionen er der deklareret en int counter, som er sat til 0. Funktionen bruger et for-loop til at gå alle elementerne igennem i den bestemte kolonne. Hver gang et element i kolonnen er 0 tælles _counter_ op med 1. Hvis _counter_ er større end 1, så returneres rækkenummeret, altså den variabel der bliver talt op i for-loopet (typisk _i_). Hvis loopet kører helt i bund uden af møde mere end et 0, så returneres 0.
+Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. Man angiver en input parameter for _column_, så funktionen ved, hvilken kolonne den skal kigge i. I funktionen er der deklareret en int counter, som er sat til 0. Funktionen bruger et for-loop til at gå alle elementerne igennem i den bestemte kolonne. Hver gang et element i kolonnen er 0 tælles _counter_ op med 1. Hvis _counter_ er større end 1, så returneres rækkenummeret, altså den variabel, der bliver talt op i for-loopet (typisk _i_). Hvis loopet kører helt i bund uden at møde mere end et 0, så returneres 0.
 
-I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til.
+I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der, om denne funktion (MoreZeroesExistPosition) er sand. Enten returnerer funktionen 0 (falsk) eller rækkenummeret på, hvor det andet 0 findes (sand). Hvis denne if-statement er sand, så køres step 1 én gang til og kun én gang til. Her kaldes funktionen FindHighestValues med input parametrene MatrixArray og 
 
 **Step 3**
 
