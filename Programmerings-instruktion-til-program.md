@@ -87,6 +87,8 @@ Der defineres en void funktion. Denne void funktion har to for-loops. Det yderst
 
 Der defineres en ny void funktion, som kaldes efter det yderste for-loop i den ovennævnte void funktion er kørt igennem. I denne void funktion er er to for-loops, hvor den yderste går igennem alle rækker og det inderste for-loop går igennem alle elementerne i hver række. Der deklareres en int _counter_, som sættes lig med 0. Der er en if-statement i det inderste for-loop, som tester, om elementet loopet er nået til er 0. Hvis dette er sandt tælles counter op med en. Herefter i denne if-statement laves der en ny if-statement (nested if-statement), som tester, om counter er lig med 1, og om elementets mark medlem fra dens struct ikke er lig med 'U'. Hvis dette er sandt sættes elementets mark element lig med 'A'. Ellers, hvis counter er større end en, sættes elementets mark medlem fra dens struct lig med 'U'.
 
+Der defineres nu en ny void funktion, som kaldes i hoved funktionen til den ungarske algoritme lig efter ovennævnte funktion er blevet kaldt. I denne funktion skal nogle rækker og kolonner markeres med "streger".
+
 **Step 4**
 
 **Tilføjelse af personer til grupper**
