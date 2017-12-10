@@ -27,7 +27,7 @@ I den først runde placeres der én person i hver gruppe.
 Der defineres en funktion, som returnerer størrelsen af en gruppe (int GroupSize(group Group)) (group er datatypen på det gruppe struct).
 Der defineres også en funktion, som regner gennemsnittet for hver Belbin type i hver gruppe (void CalculateAverage). I et for-loop som kører det antal gange, som der er gruppemedlemmer regner gruppens gennemsnitsværdi for hver personlighedstype. I gruppens struct er der gennemsnitsværdier deklareret, som mangler at blive initialiseret. Disse bliver nu initialiseret med deres gennemsnitsværdi i gruppen. Input parametre er gruppen (struct) of array størrelsen.
 
-Et array dannes med to koordinater, eksempelvis "_Array[i][j]_" af datatypen _int_. Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _Array_ skal deklareres med _Array[n][n]_, da begge sider skal være lige store.
+Et array dannes med to koordinater, eksempelvis "_MatrixArray[i][j]_" af datatypen _matrix_ (matrix struct). Ved i-koordinaten er der n antal personer, som skal placeres i grupper. Ved j-koordinaten er alle grupper, som er angivet ved antal studerende divideret med gruppestørrelsen. Det vil sige, at _MatrixArray_ skal deklareres med _MatrixArray[n][n]_, da begge sider skal være lige store.
 
 Der laves et for-loop, som ved hvert gennemløb skifter n-antal personer med de næste n-antal personer. Ved hvert gennemløb er der et nyt for-loop, som går igennem alle rækker. Inden i dette for-loop laves et tredje for loop, som går igennem alle elementerne i rækken. Ved hvert element bruges nedenstående formel til at regne værdierne for hver "_kasse_".
 
@@ -45,7 +45,7 @@ Formlen er defineret, og har en gruppe og person som input paramter.
 Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j. Ligningen i funktionen bruger CalculateAverage til at finde gruppens gennemsnit for de forskellige personligheds typer.
 
 ### Ungarsk algoritme
-**Hoved funktion til algoritmen (void HungarianAlgorithm(int MatrixArray))**
+**Hoved funktion til algoritmen (void HungarianAlgorithm(matrix *MatrixArray))**
 
 Der defineres en hoved funktion, som samler alle funktioner til den ungarske algoritme i én funktion. Denne funktion har kun matrix array, som formel parameter.
 
@@ -57,13 +57,13 @@ Efter dette for-loop til step 1 laves et nyt for-loop til step 2, som går igenn
 
 Der defineres en funktion FindHighestValues:
 
-**void FindHighestValues(int *MatrixArray, int row)**
+**void FindHighestValues(matrix *MatrixArray, int row)**
 
 Denne funktion skal finde de højeste værdi for en person (række i matrix), og minusse alle værdierne i rækken med den højeste værdi, så man ender med mindst én værdi, der er 0 og resten er negative.
 
 Der laves et for-loop, som går igennem alle elementerne i rækken _row_. En integer _counter_ er sat til -100. Hvis værdierne i rækken ikke er 0 og er højere end _counter_, sættes counter lig med værdien i denne "_kasse_". Herefter, når for-loopet har kørt igennem alle elementerne i rækken kaldes ZeroHighestValue med MatrixArray, rækkenummer _row_ og counter.
 
-**void SubstractByHighestValue(int *MatrixArray, int row, int value)**
+**void SubstractByHighestValue(matrix *MatrixArray, int row, int value)**
 
 Der laves en for-loop, som går igennem alle værdierne i rækken _row_. Alle værdierne skal trækkes fra med _value_.
 
@@ -75,7 +75,7 @@ I dette step laves en if-statement og en else-statement. Hvis der ikke er flere 
 
 Der defineres en funktion:
 
-**int MoreZeroesExistRow(int *MatrixArray, int column)**
+**int MoreZeroesExistRow(matrix *MatrixArray, int column)**
 
 Denne funktion er en boolean, som returnerer, om der er mere end et 0 eller ej. Man angiver en input parameter for _column_, så funktionen ved, hvilken kolonne den skal kigge i. I funktionen er der deklareret en int counter, som er sat til 0. Funktionen bruger et for-loop til at gå alle elementerne igennem i den bestemte kolonne. Hver gang et element i kolonnen er 0 tælles _counter_ op med 1. Hvis _counter_ er større end 1, så returneres rækkenummeret, altså den variabel, der bliver talt op i for-loopet (typisk _i_). Hvis loopet kører helt i bund uden at møde mere end et 0, så returneres 0.
 
@@ -91,7 +91,7 @@ Der laves et struct, som MatrixArray skal have som datatype. Dette struct indeho
 
 **Tilføjelse af personer til grupper**
 
-**void AddPerson(int *MatrixArray)**
+**void AddPerson(matrix *MatrixArray)**
 
 Der defineres en funktion (AddPersons), som tager MatrixArray, som input parameter. Der er et for-loop, som går igennem alle grupper (kolonner). Inde i dette for-loop er er der et andet for-loop, som går igennem alle personerne. Hvis der er en person, som har værdien 0, så tilføjes denne person til gruppen. Grupperne ligger i et array (array af grupper). Hvis _i_ er variablen, der bliver talt op i det yderste for-loop og _groups_ er navnet på det array, som indeholder grupperne, så tilføjes personen således:
 
