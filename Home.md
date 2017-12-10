@@ -83,7 +83,7 @@ I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der,
 
 **Step 3**
 
-Der laves et for-loop ind i et andet for-loop. Dette gøres i en void funktion. Det yderste for-loop går igennem alle kolonner. Det inderste for-loop går igennem alle elementerne i hver kolonne. I det inderste for-loop er der en if-statement, som er sand, hvis den møde 0 nummer to. Når denne if-statement er sand er der et nyt (tredje) for-loop, som går igennem alle elementerne i den række, som if-statement var sand i. Her får alle værdierne 'X' til deres mark medlem fra struct _matrix_.
+Der laves et for-loop ind i et andet for-loop. Dette gøres i en void funktion. Det yderste for-loop går igennem alle kolonner. Det inderste for-loop går igennem alle elementerne i hver kolonne. I det inderste for-loop er der en if-statement, som er sand, hvis den møde 0 nummer to. Dette gøres med en counter, som er sat til 0 fra start af. Hver gang der er et element, som har værdien 0, tælles counter op med 1. Når denne if-statement er sand (counter == 2) er der et nyt (tredje) for-loop, som går igennem alle elementerne i den række, som if-statement var sand i. Her får alle værdierne 'X' til deres mark medlem fra struct _matrix_. Når alle elementerne er kørt igennem i for-loop nummer 3 sættes counter til 1 og der bruges break;, så det inderste for-loop (for-loop nummer 2) kan kører videre.
 
 **Step 4**
 
