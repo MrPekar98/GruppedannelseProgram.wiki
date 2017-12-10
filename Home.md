@@ -83,7 +83,9 @@ I denne if-statement, som der tidligere blev beskrevet i dette step tjekkes der,
 
 **Step 3**
 
-Der laves et for-loop ind i et andet for-loop. Dette gøres i en void funktion. Det yderste for-loop går igennem alle kolonner. Det inderste for-loop går igennem alle elementerne i hver kolonne. I det inderste for-loop er der en if-statement, som er sand, hvis den møde 0 nummer to. Dette gøres med en counter, som er sat til 0 fra start af. Hver gang der er et element, som har værdien 0, tælles counter op med 1. Når denne if-statement er sand (counter == 2) er der et nyt (tredje) for-loop, som går igennem alle elementerne i den række, som if-statement var sand i. Her får alle værdierne 'X' til deres mark medlem fra struct _matrix_. Når alle elementerne er kørt igennem i for-loop nummer 3 sættes counter til 1 og der bruges break;, så det inderste for-loop (for-loop nummer 2) kan kører videre.
+Der defineres en void funktion. Denne void funktion har to for-loops. Det yderste for-loop går igennem alle kolonner, men det inderst for-loop går igennem alle elementerne i hver kolonne. Der er defineret en int _counter_, som er sat til 0. Hver gang der er et element i en kolonne, som er 0, tælles counter op med 0. Hver gang denne _condition_ er sand (værdien er 0), så er der en ny if-statement (nested if-statement) efter, at counter er blevet talt op med en, som tester, som counter er lig med 1. Hvis dette er sandt, sættes dette elementets mark medlem i dens struct lig med 'A'. Ellers, hvis counter er større end 1 sættes elementets mark medlem i dens struct lig med 'U'. Denne funktion kaldes i hoed funktionen til den ungarske algoritme.
+
+Der defineres en ny void funktion, som kaldes lige efter den ovennævnte funktion. I denne void funktion er er to for-loops, hvor den yderste går igennem alle rækker og det inderste for-loop går igennem alle elementerne i hver række.
 
 **Step 4**
 
