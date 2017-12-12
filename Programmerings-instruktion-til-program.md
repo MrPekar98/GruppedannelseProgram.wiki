@@ -44,7 +44,7 @@ Formlen er defineret, og har en gruppe og person som input paramter.
 
 Der laves to for-loops, som tæller i op med én, når det andet for-loop, som tæller j op er kørt helt igennem. Når funktionen, som regner ligningen kaldes, kaldes den med det store array med alle personer med index _i_ og med det array, som har alle grupperne med index j. Ligningen i funktionen bruger CalculateAverage til at finde gruppens gennemsnit for de forskellige personligheds typer.
 
-### Ungarsk algoritme
+### Munkres assignment algoritme
 **Hoved funktion til algoritmen (void HungarianAlgorithm(matrix *MatrixArray))**
 
 Der defineres en hoved funktion, som samler alle funktioner til den ungarske algoritme i én funktion. Denne funktion har kun matrix array, som formel parameter.
